@@ -601,6 +601,21 @@ describe('TimeRangePicker', () => {
     );
   });
 
+  it('closes Clock component when Escape key is pressed', async () => {
+    const { container } = await render(<TimeRangePicker {...defaultProps} isOpen />);
+
+    const event = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
+
+    document.body.dispatchEvent(event);
+
+    await waitForElementToBeRemovedOrHidden(() =>
+      container.querySelector('.react-timerange-picker__clock'),
+    );
+
+    // Mark Escape as handled so surrounding dialogs can stay open
+    expect(event.defaultPrevented).toBe(true);
+  });
+
   function triggerFocusOutEvent(locator: Locator) {
     const element = locator.element();
 

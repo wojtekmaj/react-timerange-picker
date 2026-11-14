@@ -465,7 +465,9 @@ export default function TimeRangePicker(props: TimeRangePickerProps): React.Reac
 
   const onKeyDown = useCallback(
     (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      if (event.key === 'Escape' && !event.defaultPrevented) {
+        event.preventDefault();
+
         closeClock({ reason: 'escape' });
       }
     },
