@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { assert, describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
 import { act } from 'react';
@@ -59,8 +59,9 @@ describe('TimeRangePicker', () => {
       </form>,
     );
 
-    const form = container.querySelector('form') as HTMLFormElement;
+    const form = container.querySelector('form');
     const customInputs = container.querySelectorAll('[data-input="true"]');
+    assert(form);
 
     expect(customInputs).toHaveLength(8);
 
@@ -116,11 +117,10 @@ describe('TimeRangePicker', () => {
 
     const clockButton = page.getByTestId('clock-button');
     const clearButton = page.getByTestId('clear-button');
-    const timeInputs = container.querySelectorAll(
+    const [timeFromInput, timeToInput] = container.querySelectorAll(
       '.react-timerange-picker__inputGroup',
-    ) as unknown as [HTMLDivElement, HTMLDivElement];
-
-    const [timeFromInput, timeToInput] = timeInputs;
+    );
+    assert(timeFromInput && timeToInput);
 
     const nativeFromInput = timeFromInput.querySelector('input[type="time"]');
     const hourFromInput = timeFromInput.querySelector('input[name="hour12"]');
@@ -157,11 +157,10 @@ describe('TimeRangePicker', () => {
       <TimeRangePicker {...defaultProps} {...placeholderProps} maxDetail="second" />,
     );
 
-    const timeInputs = container.querySelectorAll(
+    const [timeFromInput, timeToInput] = container.querySelectorAll(
       '.react-timerange-picker__inputGroup',
-    ) as unknown as [HTMLDivElement, HTMLDivElement];
-
-    const [timeFromInput, timeToInput] = timeInputs;
+    );
+    assert(timeFromInput && timeToInput);
 
     const hourFromInput = timeFromInput.querySelector('input[name="hour12"]');
     const minuteFromInput = timeFromInput.querySelector('input[name="minute"]');
