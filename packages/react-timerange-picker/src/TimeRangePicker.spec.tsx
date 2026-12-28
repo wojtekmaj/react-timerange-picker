@@ -376,21 +376,24 @@ describe('TimeRangePicker', () => {
 
   it('does not open a disabled clock when the input gains focus', async () => {
     const onClockOpen = vi.fn();
+
     await render(<TimeRangePicker {...defaultProps} disableClock onClockOpen={onClockOpen} />);
 
-    await page.getByRole('spinbutton').nth(0).click();
+    await userEvent.click(page.getByRole('spinbutton', { name: 'hour' }).first());
 
     expect(onClockOpen).not.toHaveBeenCalled();
   });
 
   it('does not consume Escape when disableClock hides an open clock', async () => {
     const onClockClose = vi.fn();
+
     await render(
       <TimeRangePicker {...defaultProps} isOpen disableClock onClockClose={onClockClose} />,
     );
 
     const event = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
-    document.dispatchEvent(event);
+
+    document.body.dispatchEvent(event);
 
     expect(event.defaultPrevented).toBe(false);
     expect(onClockClose).not.toHaveBeenCalled();
