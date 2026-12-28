@@ -45,6 +45,24 @@ describe('TimeRangePicker', () => {
     expect(nativeInputs[1]).toHaveAttribute('name', `${name}_to`);
   });
 
+  it('passes time limits given as dates to both TimeInput components', async () => {
+    const minTime = new Date(2019, 0, 1, 9, 15);
+    const maxTime = new Date(2019, 0, 1, 17, 30);
+
+    const { container } = await render(
+      <TimeRangePicker {...defaultProps} maxTime={maxTime} minTime={minTime} />,
+    );
+
+    const nativeInputs = container.querySelectorAll('input[type="time"]');
+
+    expect(nativeInputs).toHaveLength(2);
+
+    for (const input of nativeInputs) {
+      expect(input).toHaveAttribute('min', '09:15');
+      expect(input).toHaveAttribute('max', '17:30');
+    }
+  });
+
   it('passes customInputsForm to custom inputs only', async () => {
     const { container } = await render(
       <form>
