@@ -375,9 +375,11 @@ export default function TimeRangePicker(props: TimeRangePickerProps): React.Reac
     ...otherProps
   } = props;
 
+  const [clockIndex, setClockIndex] = useState<0 | 1>(0);
   const [isOpenState, setIsOpen] = useState(isOpenProps);
   const isOpen = disabled ? null : isOpenState;
   const wrapper = useRef<HTMLDivElement>(null);
+  const rangeDividerRef = useRef<HTMLSpanElement>(null);
   const clockWrapper = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -446,6 +448,8 @@ export default function TimeRangePicker(props: TimeRangePickerProps): React.Reac
   }
 
   function onFocus(event: React.FocusEvent<HTMLInputElement>) {
+    setClockIndex(rangeDividerRef.current?.nextElementSibling?.contains(event.target) ? 1 : 0);
+
     if (onFocusProps) {
       onFocusProps(event);
     }
@@ -568,7 +572,11 @@ export default function TimeRangePicker(props: TimeRangePickerProps): React.Reac
           onChange={onChangeFrom}
           value={valueFrom}
         />
-        <span className={`${baseClassName}__range-divider`} data-testid="range-divider">
+        <span
+          ref={rangeDividerRef}
+          className={`${baseClassName}__range-divider`}
+          data-testid="range-divider"
+        >
           {rangeDivider}
         </span>
         <TimeInput {...commonProps} name={`${name}_to`} onChange={onChangeTo} value={valueTo} />
@@ -613,9 +621,9 @@ export default function TimeRangePicker(props: TimeRangePickerProps): React.Reac
     const className = `${baseClassName}__clock`;
     const classNames = clsx(className, `${className}--${isOpen ? 'open' : 'closed'}`);
 
-    const [valueFrom] = Array.isArray(value) ? value : [value];
+    const clockValue = (Array.isArray(value) ? value : [value])[clockIndex];
 
-    const clock = <Clock locale={locale} value={valueFrom} {...clockProps} />;
+    const clock = <Clock locale={locale} value={clockValue} {...clockProps} />;
 
     return portalContainer ? (
       createPortal(

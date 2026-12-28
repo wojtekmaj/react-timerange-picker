@@ -366,6 +366,24 @@ describe('TimeRangePicker', () => {
     });
   });
 
+  it('shows the focused end of the range on the clock', async () => {
+    const { container } = await render(
+      <TimeRangePicker {...defaultProps} value={['03:00', '06:00']} />,
+    );
+
+    const hourInputs = page.getByRole('spinbutton', { name: 'hour' });
+
+    await userEvent.click(hourInputs.nth(1));
+
+    const hourHand = container.querySelector('.react-clock__hour-hand');
+
+    expect(hourHand).toHaveStyle('transform: rotate(180deg)');
+
+    await userEvent.click(hourInputs.first());
+
+    expect(hourHand).toHaveStyle('transform: rotate(90deg)');
+  });
+
   it('renders Clock components when given isOpen flag', async () => {
     const { container } = await render(<TimeRangePicker {...defaultProps} isOpen />);
 
