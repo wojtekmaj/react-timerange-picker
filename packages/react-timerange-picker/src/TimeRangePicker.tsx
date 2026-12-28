@@ -572,33 +572,35 @@ export default function TimeRangePicker(props: TimeRangePickerProps): React.Reac
           {rangeDivider}
         </span>
         <TimeInput {...commonProps} name={`${name}_to`} onChange={onChangeTo} value={valueTo} />
-        {clearIcon !== null && (
-          <button
-            aria-label={clearAriaLabel}
-            className={`${baseClassName}__clear-button ${baseClassName}__button`}
-            data-testid="clear-button"
-            disabled={disabled}
-            onClick={clear}
-            onFocus={stopPropagation}
-            type="button"
-          >
-            {typeof clearIcon === 'function' ? createElement(clearIcon) : clearIcon}
-          </button>
-        )}
-        {clockIcon !== null && !disableClock && (
-          <button
-            aria-expanded={isOpen || false}
-            aria-label={clockAriaLabel}
-            className={`${baseClassName}__clock-button ${baseClassName}__button`}
-            data-testid="clock-button"
-            disabled={disabled}
-            onClick={toggleClock}
-            onFocus={stopPropagation}
-            type="button"
-          >
-            {typeof clockIcon === 'function' ? createElement(clockIcon) : clockIcon}
-          </button>
-        )}
+        <div className={`${baseClassName}__buttons`}>
+          {clearIcon !== null && (
+            <button
+              aria-label={clearAriaLabel}
+              className={`${baseClassName}__clear-button ${baseClassName}__button`}
+              data-testid="clear-button"
+              disabled={disabled}
+              onClick={clear}
+              onFocus={stopPropagation}
+              type="button"
+            >
+              {typeof clearIcon === 'function' ? createElement(clearIcon) : clearIcon}
+            </button>
+          )}
+          {clockIcon !== null && !disableClock && (
+            <button
+              aria-expanded={isOpen || false}
+              aria-label={clockAriaLabel}
+              className={`${baseClassName}__clock-button ${baseClassName}__button`}
+              data-testid="clock-button"
+              disabled={disabled}
+              onClick={toggleClock}
+              onFocus={stopPropagation}
+              type="button"
+            >
+              {typeof clockIcon === 'function' ? createElement(clockIcon) : clockIcon}
+            </button>
+          )}
+        </div>
       </div>
     );
   }
